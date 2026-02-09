@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>Quick DCF</title>
+</head>
+<body>
+  <!-- Disclaimer (first use) -->
+  <div id="disclaimer-overlay" class="disclaimer-overlay">
+    <h2>Disclaimer</h2>
+    <div class="disclaimer-text">
+      <p>This tool is provided "as is" for informational and educational purposes only. It does not constitute financial advice, investment advice, trading advice, or any other kind of advice, and you should not treat any of its content as such.</p>
+      <p>The author(s) of this extension make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, or suitability of the information, calculations, or related data. Any reliance you place on such information is strictly at your own risk.</p>
+      <p>Financial data is sourced from third-party providers and may be delayed, inaccurate, or incomplete. The author(s) are not responsible for any errors or omissions in the data, nor for any losses or damages arising from its use.</p>
+      <p>The DCF calculations presented are simplified estimates intended for educational exploration only. They should not be used as the sole basis for any investment decision.</p>
+      <p>By using this extension, you acknowledge that no liability shall attach to the author(s) for any loss, damage, or expense arising from the use of this tool or its data, to the fullest extent permitted by applicable law.</p>
+    </div>
+    <button id="accept-btn">I Understand &amp; Accept</button>
+  </div>
+
+  <!-- App (hidden until disclaimer accepted) -->
+  <div id="app" class="hidden">
+    <!-- Search -->
+    <div class="search-bar">
+      <input type="text" id="ticker-input" placeholder="Enter ticker (e.g. AAPL)" autocomplete="off">
+      <button id="search-btn">Go</button>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span>Fetching data...</span>
+    </div>
+
+    <!-- Error -->
+    <div id="error" class="error-msg hidden"></div>
+
+    <!-- Results -->
+    <div id="results" class="hidden">
+
+      <!-- Company Header -->
+      <div class="company-header">
+        <span id="company-name" class="company-name"></span>
+        <span id="current-price" class="current-price"></span>
+      </div>
+
+      <!-- Metrics Grid -->
+      <div class="section-label">Key Metrics</div>
+      <div class="metrics-grid" id="metrics-grid"></div>
+
+      <!-- DCF Calculator -->
+      <div class="section-label">DCF Calculator</div>
+      <div class="dcf-section">
+
+        <div class="slider-group">
+          <label>Growth Rate: <span id="growth-val">10%</span></label>
+          <input type="range" id="growth-rate" min="-10" max="40" step="0.5" value="10">
+        </div>
+
+        <div class="slider-group">
+          <label>Discount Rate (WACC): <span id="discount-val">10%</span></label>
+          <input type="range" id="discount-rate" min="5" max="20" step="0.5" value="10">
+        </div>
+
+        <div class="slider-group">
+          <label>Terminal Growth: <span id="terminal-val">2.5%</span></label>
+          <input type="range" id="terminal-rate" min="0" max="5" step="0.5" value="2.5">
+        </div>
+
+        <!-- DCF Output -->
+        <div id="dcf-result"></div>
+
+        <!-- Collapsible Projection Table -->
+        <details class="projection-details">
+          <summary>10-Year Projection</summary>
+          <table class="projection-table">
+            <thead>
+              <tr><th>Year</th><th>FCF</th><th>PV of FCF</th></tr>
+            </thead>
+            <tbody id="projection-body"></tbody>
+          </table>
+        </details>
+      </div>
+    </div>
+
+    <div class="disclaimer">For research purposes only. Not financial advice.</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
